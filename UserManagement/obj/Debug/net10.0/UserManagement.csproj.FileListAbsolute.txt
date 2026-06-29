@@ -160,3 +160,4 @@ E:\DotNet\UserManagement\UserManagement\obj\Debug\net10.0\refint\UserManagement.
 E:\DotNet\UserManagement\UserManagement\obj\Debug\net10.0\UserManagement.pdb
 E:\DotNet\UserManagement\UserManagement\obj\Debug\net10.0\UserManagement.genruntimeconfig.cache
 E:\DotNet\UserManagement\UserManagement\obj\Debug\net10.0\ref\UserManagement.dll
+E:\DotNet\UserManagement\UserManagement\obj\Debug\net10.0\UserManagement.sourcelink.json
