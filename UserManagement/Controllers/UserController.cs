@@ -44,7 +44,7 @@ namespace UserManagement.Controllers
                 LastName = addUserDto.LastName,
                 Email = addUserDto.Email,
                 Phone = addUserDto.Phone,
-                CreatedDate = DateTime.Now
+                CreatedDate = addUserDto.CreatedDate
 
             };
             dbContext.Add(user);
@@ -53,10 +53,10 @@ namespace UserManagement.Controllers
         }
 
         [HttpPut("{id}")]
-        public IActionResult UpdateUser(int id, AddUserDto updateUserDto)
+        public IActionResult UpdateUser(int id, UpdateUserDto updateUserDto)
         {
             var user = dbContext.Users.Find(id);
-            if(user is null)
+            if (user is null)
             {
                 return NotFound();
             }
@@ -64,10 +64,11 @@ namespace UserManagement.Controllers
             user.LastName = updateUserDto.LastName;
             user.Email = updateUserDto.Email;
             user.Phone = updateUserDto.Phone;
-            user.CreatedDate = updateUserDto.CreatedDate.Date;
+
             dbContext.SaveChanges();
             return Ok(user);
         }
+
         
     }
 }
