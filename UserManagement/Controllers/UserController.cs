@@ -27,59 +27,94 @@ namespace UserManagement.Controllers
         [HttpGet("{id}")]
         public IActionResult GetUserById(int id)
         {
-            var user = dbContext.Users.Find(id);
-            if (user is null)
+            try
             {
-                return NotFound();
+                var user = dbContext.Users.Find(id);
+                if (user is null)
+                {
+                    return NotFound("User Not Found");
+                }
+                return Ok(user);
             }
-            return Ok(user);
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal Server Error: {ex.Message}");
+            }
         }
 
         [HttpPost]
         public IActionResult AddUser(AddUserDto addUserDto)
         {
-            var user = new User()
+            try
             {
-                FirstName = addUserDto.FirstName,
-                LastName = addUserDto.LastName,
-                Email = addUserDto.Email,
-                Phone = addUserDto.Phone,
-                CreatedDate = DateTime.Now,
+                var user = new User()
+                {
+                    FirstName = addUserDto.FirstName,
+                    LastName = addUserDto.LastName,
+                    Email = addUserDto.Email,
+                    Phone = addUserDto.Phone,
+                    CreatedDate = DateTime.Now,
 
-            };
-            dbContext.Add(user);
-            dbContext.SaveChanges();
-            return Created();
+                };
+                var existingUser = dbContext.Users.FirstOrDefault(u => u.Email == addUserDto.Email);
+                if (existingUser is not null)
+                {
+                    return BadRequest("Email is already exist.");
+                }
+
+                dbContext.Add(user);
+                dbContext.SaveChanges();
+                return Created();
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal Server Error: {ex.Message}");
+            }
         }
 
         [HttpPut("{id}")]
         public IActionResult UpdateUser(int id, UpdateUserDto updateUserDto)
         {
-            var user = dbContext.Users.Find(id);
-            if (user is null)
+            try
             {
-                return NotFound();
-            }
-            user.FirstName = updateUserDto.FirstName;
-            user.LastName = updateUserDto.LastName;
-            user.Email = updateUserDto.Email;
-            user.Phone = updateUserDto.Phone;
+               
+                var user = dbContext.Users.Find(id);
+                if (user is null)
+                {
+                    return NotFound("User Not Found");
+                }
+                user.FirstName = updateUserDto.FirstName;
+                user.LastName = updateUserDto.LastName;
+                user.Email = updateUserDto.Email;
+                user.Phone = updateUserDto.Phone;
 
-            dbContext.SaveChanges();
-            return Ok(user);
+                dbContext.SaveChanges();
+                return Ok(user);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal Server Error: {ex.Message}");
+            }
         }
 
         [HttpDelete("{id}")]
         public IActionResult DeleteUserById(int id)
         {
-            var user = dbContext.Users.Find(id);
-            if(user is null)
+            try
             {
-                return NotFound();
+                var user = dbContext.Users.Find(id);
+                if (user is null)
+                {
+                    return NotFound("User Not Found");
+                }
+                dbContext.Remove(user);
+                dbContext.SaveChanges();
+                return Ok("User Removed");
             }
-            dbContext.Remove(user);
-            dbContext.SaveChanges();
-            return Ok();
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal Server Error: {ex.Message}");
+            }
         }
 
     }
