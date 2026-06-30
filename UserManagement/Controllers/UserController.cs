@@ -69,6 +69,18 @@ namespace UserManagement.Controllers
             return Ok(user);
         }
 
-        
+        [HttpDelete("{id}")]
+        public IActionResult DeleteUserById(int id)
+        {
+            var user = dbContext.Users.Find(id);
+            if(user is null)
+            {
+                return NotFound();
+            }
+            dbContext.Remove(user);
+            dbContext.SaveChanges();
+            return Ok();
+        }
+
     }
 }
