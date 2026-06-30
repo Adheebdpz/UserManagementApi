@@ -44,7 +44,7 @@ namespace UserManagement.Controllers
                 LastName = addUserDto.LastName,
                 Email = addUserDto.Email,
                 Phone = addUserDto.Phone,
-                CreatedDate = addUserDto.CreatedDate
+                CreatedDate = DateTime.Now,
 
             };
             dbContext.Add(user);
