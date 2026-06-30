@@ -59,7 +59,7 @@ cd UserManagementAPI
 ```
 ---
 
-## 2. COnfigure the Database Connection
+## 2. Configure the Database Connection
 
 Open **appsettings.json** and update the connection string:
 
