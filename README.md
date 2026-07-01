@@ -24,7 +24,7 @@ This Project provides APIs to
 - SQL Server
 - SQL Server Management Studio (SSMS)
 - Swagger 
-- Visual Studio 2022
+- Visual Studio 2026
 
 ---
 
@@ -33,7 +33,7 @@ This Project provides APIs to
 Before running this project make sure that the following Softwares are installed:
 
 - .NET SDK (Latest Version)
-- Visual Studio 2022
+- Visual Studio 2022/2026
 - SQL Server
 - SQL Server Management Studio (SSMS)
 - Git

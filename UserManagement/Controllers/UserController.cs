@@ -64,7 +64,15 @@ namespace UserManagement.Controllers
 
                 dbContext.Add(user);
                 dbContext.SaveChanges();
-                return Created();
+                return Created("", new
+                {
+                    user.Id,
+                    user.FirstName,
+                    user.LastName,
+                    user.Email,
+                    user.Phone,
+                    CreatedDate = user.CreatedDate.ToString("dd-MM-yyyy hh:mm:ss tt")
+                });
             }
             catch (Exception ex)
             {
