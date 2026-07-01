@@ -19,6 +19,7 @@ namespace UserManagement.Controllers
 
         [HttpGet]
         public IActionResult GetAllUser()
+        
         {
             var users = dbContext.Users.ToList();
             return Ok(users);
@@ -56,8 +57,8 @@ namespace UserManagement.Controllers
                     CreatedDate = DateTime.Now,
 
                 };
-                var existingUser = dbContext.Users.FirstOrDefault(u => u.Email == addUserDto.Email);
-                if (existingUser is not null)
+                var existingEmail = dbContext.Users.FirstOrDefault(u => u.Email == addUserDto.Email);
+                if (existingEmail is not null)
                 {
                     return BadRequest("Email is already exist.");
                 }
@@ -95,6 +96,11 @@ namespace UserManagement.Controllers
                 user.LastName = updateUserDto.LastName;
                 user.Email = updateUserDto.Email;
                 user.Phone = updateUserDto.Phone;
+                var existingEmail = dbContext.Users.FirstOrDefault(u => u.Email == updateUserDto.Email);
+                if (existingEmail is not null)
+                {
+                    return BadRequest("The entered email is Exists");
+                }
 
                 dbContext.SaveChanges();
                 return Ok(user);
